@@ -1,0 +1,593 @@
+/* ----- RESET & BASE ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  margin: 0;
+  background: #0b1a26;
+  position: relative;
+}
+
+/* ----- NIGERIAN FLAG + FAINT ANTHEM OVERLAY ----- */
+.bg-flag-anthem {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg,
+      rgba(0, 100, 0, 0.12) 0%, rgba(0, 100, 0, 0.08) 25%,
+      rgba(255, 255, 255, 0.10) 50%,
+      rgba(0, 100, 0, 0.08) 75%, rgba(0, 100, 0, 0.12) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.flag-stripe {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 33.33%;
+  opacity: 0.13;
+  mix-blend-mode: multiply;
+}
+.stripe-green-left {
+  left: 0;
+  background: #008753;
+}
+.stripe-white {
+  left: 33.33%;
+  background: white;
+  opacity: 0.10;
+}
+.stripe-green-right {
+  right: 0;
+  background: #008753;
+}
+
+.anthem-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  max-width: 600px;
+  text-align: center;
+  color: #0b2a3f;
+  font-weight: 500;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  opacity: 0.10;
+  white-space: pre-line;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+  font-style: italic;
+  pointer-events: none;
+  user-select: none;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 40px;
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* ----- MAIN APP CARD ----- */
+.app-card {
+  position: relative;
+  z-index: 10;
+  max-width: 820px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  padding: 2rem 2rem 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.2s ease;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 2.1rem;
+  letter-spacing: -0.5px;
+  color: #0a1e2f;
+  border-bottom: 3px dashed #1e3b4f;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+h1 i {
+  color: #d4a017;
+  font-size: 2rem;
+}
+
+/* ----- NIN PANEL ----- */
+.nin-panel {
+  background: #eef4fa;
+  border-radius: 120px;
+  padding: 0.6rem 1.2rem 0.6rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+  border: 1px solid rgba(0, 40, 60, 0.08);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.nin-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: #0a2a3b;
+  font-size: 0.95rem;
+}
+
+.nin-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 240px;
+}
+
+.nin-input {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: 1.5px solid #b8cedf;
+  border-radius: 60px;
+  font-size: 0.95rem;
+  background: white;
+  outline: none;
+  transition: 0.15s;
+  min-width: 140px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.nin-input:focus {
+  border-color: #0a4b6e;
+  box-shadow: 0 0 0 3px rgba(10, 75, 110, 0.2);
+}
+
+.nin-input:disabled {
+  background: #e0e8f0;
+  color: #2a4a5e;
+  opacity: 0.7;
+}
+
+.activate-btn {
+  background: #0a2e44;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 0.6rem 1.6rem;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: 0.15s;
+  box-shadow: 0 3px 8px rgba(10, 46, 68, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.activate-btn:hover:not(:disabled) {
+  background: #124b6b;
+  transform: scale(1.02);
+}
+
+.activate-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.activate-btn:disabled {
+  background: #7a8f9e;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.status-badge {
+  font-size: 0.8rem;
+  background: #d4e0e9;
+  padding: 0.2rem 1rem;
+  border-radius: 60px;
+  color: #0b3147;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.status-badge.active {
+  background: #a6d0b0;
+  color: #05331a;
+}
+
+/* ----- VOTER STATS ----- */
+.voter-stats {
+  display: flex;
+  justify-content: space-between;
+  background: #f0f5fa;
+  padding: 0.5rem 1.2rem;
+  border-radius: 60px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: #0a2a3b;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 1px solid rgba(0, 40, 60, 0.06);
+}
+
+.voter-stats span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.voter-stats strong {
+  color: #0a2e44;
+}
+
+/* ----- PARTY GRID ----- */
+.party-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.party-item {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  border-radius: 1.5rem;
+  padding: 0.8rem 1.2rem 0.8rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.15s;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.party-item.disabled-party {
+  opacity: 0.6;
+  filter: grayscale(0.3);
+}
+
+.party-item:hover:not(.disabled-party) {
+  transform: scale(1.005);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #b0c8da;
+}
+
+.party-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  flex: 2 1 200px;
+}
+
+.candidate-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0a2e44;
+  background: #dce6f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #0a2e44;
+  flex-shrink: 0;
+}
+
+.party-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.party-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #0b2a3b;
+}
+
+.candidate-name {
+  font-size: 0.85rem;
+  color: #1f4057;
+  font-weight: 500;
+}
+
+.party-acronym {
+  background: #dce6f0;
+  padding: 0.05rem 0.8rem;
+  border-radius: 40px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #1f4057;
+  letter-spacing: 0.3px;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.vote-area {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+}
+
+.vote-count {
+  background: #eef3f9;
+  padding: 0.2rem 0.9rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #0d3449;
+  min-width: 2.8rem;
+  text-align: center;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.vote-btn {
+  background: #0a2e44;
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 60px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: 0.15s;
+  box-shadow: 0 3px 6px rgba(10, 46, 68, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vote-btn:hover:not(:disabled) {
+  background: #124b6b;
+  transform: scale(1.02);
+}
+
+.vote-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.vote-btn:disabled {
+  background: #8599a8;
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+/* ----- RESET & FOOTER ----- */
+.reset-area {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  padding-top: 1.2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.reset-btn {
+  background: transparent;
+  border: 1.5px solid #8faec9;
+  color: #1d4057;
+  padding: 0.45rem 1.8rem;
+  border-radius: 60px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.reset-btn:hover {
+  background: #1d4057;
+  color: white;
+  border-color: #1d4057;
+}
+
+.footer-note {
+  font-size: 0.75rem;
+  text-align: right;
+  color: #4f6f86;
+  margin-top: 0.5rem;
+  opacity: 0.6;
+}
+
+/* ----- CONFIRMATION MODAL ----- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 2rem;
+  max-width: 420px;
+  width: 90%;
+  padding: 2rem 1.8rem;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  animation: modalPop 0.25s ease;
+}
+
+@keyframes modalPop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-box .candidate-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.modal-box .candidate-preview img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0a2e44;
+  background: #dce6f0;
+}
+
+.modal-box .candidate-preview .modal-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #0a1e2f;
+}
+
+.modal-box .candidate-preview .modal-party {
+  color: #1f4057;
+  font-weight: 500;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.modal-actions button {
+  padding: 0.6rem 2rem;
+  border-radius: 60px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.15s;
+  font-size: 0.95rem;
+}
+
+.modal-actions .confirm-btn {
+  background: #0a2e44;
+  color: white;
+  box-shadow: 0 3px 10px rgba(10, 46, 68, 0.25);
+}
+
+.modal-actions .confirm-btn:hover {
+  background: #124b6b;
+  transform: scale(1.02);
+}
+
+.modal-actions .cancel-btn {
+  background: #eef3f9;
+  color: #1d4057;
+}
+
+.modal-actions .cancel-btn:hover {
+  background: #dce6f0;
+}
+
+/* ----- RESPONSIVE ----- */
+@media (max-width: 600px) {
+  .app-card {
+    padding: 1.5rem 1rem;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+  .nin-panel {
+    border-radius: 40px;
+    padding: 0.8rem 1rem;
+  }
+  .party-item {
+    border-radius: 1.2rem;
+    padding: 0.6rem 0.8rem;
+  }
+  .party-name {
+    font-size: 0.95rem;
+  }
+  .activate-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  .candidate-img {
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+  }
+  .voter-stats {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .party-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .vote-area {
+    justify-content: flex-end;
+  }
+  .party-info {
+    flex: 1 1 auto;
+  }
+  .voter-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+}

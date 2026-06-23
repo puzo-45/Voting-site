@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🇳🇬 Nigeria · NIN Voting</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Background: flag + faint anthem -->
+  <div class="bg-flag-anthem">
+    <div class="flag-stripe stripe-green-left"></div>
+    <div class="flag-stripe stripe-white"></div>
+    <div class="flag-stripe stripe-green-right"></div>
+    <div class="anthem-text">
+      Arise, O compatriots, Nigeria's call obey
+      To serve our fatherland with love and strength and faith.
+      The labour of our heroes past shall never be in vain,
+      To serve with heart and might, one nation bound in peace.
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app-card" id="app">
+    <h1>
+      <i class="fas fa-vote-yea"></i> Nigeria · 2026
+      <span style="font-size: 1rem; margin-left: auto; font-weight: 400; color: #3a5b74;">
+        <i class="fas fa-users"></i>
+        <span id="totalVotesDisplay">0</span>
+      </span>
+    </h1>
+
+    <!-- NIN Activation Panel -->
+    <div class="nin-panel">
+      <div class="nin-label">
+        <i class="fas fa-id-card" style="color: #0a4b6e;"></i> Voter ID
+      </div>
+      <div class="nin-input-group">
+        <input type="text" class="nin-input" id="ninInput" placeholder="Enter 11-digit NIN" maxlength="11" inputmode="numeric" />
+        <button class="activate-btn" id="activateBtn"><i class="fas fa-unlock"></i> Activate</button>
+      </div>
+      <span class="status-badge" id="statusBadge"><i class="fas fa-lock"></i> Inactive</span>
+    </div>
+
+    <!-- Voter Stats -->
+    <div class="voter-stats">
+      <span><i class="fas fa-user-check"></i> Active Voter: <strong id="activeVoterDisplay">None</strong></span>
+      <span><i class="fas fa-vote-yea"></i> Total Votes Cast: <strong id="totalVotesCastDisplay">0</strong></span>
+    </div>
+
+    <!-- Party Grid -->
+    <div class="party-grid" id="partyGrid"></div>
+
+    <!-- Reset & footer -->
+    <div class="reset-area">
+      <button class="reset-btn" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset votes</button>
+    </div>
+    <div class="footer-note">
+      <i class="fas fa-check-circle" style="color: #1d7a3e;"></i> NIN required · Confirm your choice
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+      <h3 style="color: #0a1e2f; margin-bottom: 0.5rem;">
+        <i class="fas fa-check-circle" style="color: #d4a017;"></i> Confirm Your Vote
+      </h3>
+      <p style="color: #2a4a5e; font-size: 0.95rem;">You are about to vote for:</p>
+      <div class="candidate-preview">
+        <img id="modalCandidateImg" src="" alt="Candidate" />
+        <div class="modal-name" id="modalCandidateName">Candidate Name</div>
+        <div class="modal-party" id="modalPartyName">Party · Acronym</div>
+      </div>
+      <p style="font-size: 0.85rem; color: #4f6f86; margin-bottom: 0.5rem;">
+        <i class="fas fa-info-circle"></i> This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button class="cancel-btn" id="modalCancelBtn"><i class="fas fa-times"></i> Cancel</button>
+        <button class="confirm-btn" id="modalConfirmBtn"><i class="fas fa-check"></i> Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- External JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
